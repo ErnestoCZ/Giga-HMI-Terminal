@@ -13,6 +13,18 @@ pio run -e giga_r1_m7 -t upload  # flashen (J-Link)
 
 LVGL ist auf 9.4.0 festgelegt, die Konfiguration liegt im Projekt (`include/lv_conf.h`).
 
+## GUI am PC simulieren
+
+Voraussetzung: `sudo apt install build-essential libsdl2-dev`.
+
+```
+pio run -e native -t exec      # Fenster mit Testdaten, Bedienung per Maus
+SDL_VIDEODRIVER=dummy .pio/build/native/program --shot live.bmp 0   # Bild speichern, Tab 0 bis 2
+```
+
+Gleicher UI-Code und gleiche `lv_conf.h` wie auf dem Giga. BLE, WLAN und Display-Hardware sind durch `sim/` ersetzt.
+Tempo, Thread-Fehler und Speichergrenzen des Boards zeigt der Simulator nicht.
+
 ## Struktur
 
 ```
@@ -25,6 +37,7 @@ lib/ui_theme/           Farben, Maße, Styles von Entwurf B
 lib/fonts/              Inter + Space Grotesk als LVGL-Fonts (mit Umlauten und °)
 lib/ui_components/      wiederverwendbare Bausteine (siehe unten)
 lib/ui_pages/           Seiten: Live, Verlauf, Einstellungen (+ 5 Bereiche), Gesamtlayout
+sim/                    PC-Simulator (SDL-Fenster, Testdaten, Ersatz für Arduino/mbed)
 lib/services/           ble_service (ESS-Central), wifi_service, display_service (Helligkeit/Dimmen)
 ```
 
